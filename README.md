@@ -8,10 +8,13 @@ A Claude skill that applies to jobs for you the careful way: it reads the job de
 - Checks the PDF the way an ATS parses it: one page, sections in order, email and phone extractable.
 - Applies through Claude's browser tools. It stops for CAPTCHAs, passwords and OTPs and never submits without your yes.
 
-## Install
-**As a plugin (easiest):** add this repository as a plugin marketplace in Claude using the URL `https://github.com/Yash-Satankar/applyright`, then install `applyright`. Exact menu names vary by app; look for plugins or marketplaces.
+## Install (about a minute)
+1. In Claude, open **Plugins** and click **Add > Add marketplace**.
+2. Paste `https://github.com/Yash-Satankar/applyright` (or `Yash-Satankar/applyright`) and confirm.
+3. Find **applyright** in the list and install it.
+4. Start a new chat and say: **"set up applyright"**.
 
-**As a skill:** zip the `skills/applyright` folder as `applyright.skill` and add it under Settings > Capabilities > Skills (if your organization allows custom skills).
+Fallbacks: **Add > Upload plugin** with a zip of this repository, or zip the `skills/applyright` folder as `applyright.skill` and add it under Skills (if your organization allows custom skills). Menu names can differ slightly between apps.
 
 ## Setup
 1. Create a working folder for your own files (profile, answers, resumes). Personal data lives there, never in the installed plugin.
