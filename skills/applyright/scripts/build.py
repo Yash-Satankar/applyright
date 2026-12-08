@@ -7,10 +7,11 @@ A job config may only: pick keywords, reorder skills/bullets, choose projects, s
 import json, re, sys, html, subprocess, os, tempfile, shutil, glob
 from pypdf import PdfReader
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Personal files live in the user's working folder (APPLYRIGHT_HOME, else the current directory), never inside the installed skill.
+HERE = os.path.abspath(os.environ.get("APPLYRIGHT_HOME") or os.getcwd())
 PROFILE = os.path.join(HERE, "profile.json")
 if not os.path.exists(PROFILE):
-    sys.exit("profile.json not found. Run the onboarding step in SKILL.md (or copy templates/profile.example.json and fill it in).")
+    sys.exit(f"profile.json not found in {HERE}. Run the onboarding step in SKILL.md from your working folder (or copy templates/profile.example.json there and fill it in).")
 if len(sys.argv) < 2:
     sys.exit("usage: python3 scripts/build.py jobs/<company>.json")
 master = json.load(open(PROFILE, encoding="utf-8"))

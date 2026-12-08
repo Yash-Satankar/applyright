@@ -1,4 +1,4 @@
-# job-apply-pipeline
+# Applyright
 
 A Claude skill that applies to jobs for you the careful way: it reads the job description, fit-checks it, tailors **your** resume (one page, JD keywords in bold), verifies nothing was invented, then fills the application form in the browser with your own saved answers after you approve.
 
@@ -8,9 +8,14 @@ A Claude skill that applies to jobs for you the careful way: it reads the job de
 - Checks the PDF the way an ATS parses it: one page, sections in order, email and phone extractable.
 - Applies through Claude's browser tools. It stops for CAPTCHAs, passwords and OTPs and never submits without your yes.
 
+## Install
+**As a plugin (easiest):** add this repository as a plugin marketplace in Claude using the URL `https://github.com/Yash-Satankar/applyright`, then install `applyright`. Exact menu names vary by app; look for plugins or marketplaces.
+
+**As a skill:** zip the `skills/applyright` folder as `applyright.skill` and add it under Settings > Capabilities > Skills (if your organization allows custom skills).
+
 ## Setup
-1. Add `job-apply-pipeline.skill` to Claude (Settings > Capabilities > Skills), or copy this folder into your skills directory.
-2. Ask Claude: "set up the job apply pipeline". It reads your resume (and what Claude already knows about you, if memory is on), drafts `profile.json`, an answers bank and your preferences, and asks you to confirm every line.
+1. Create a working folder for your own files (profile, answers, resumes). Personal data lives there, never in the installed plugin.
+2. Ask Claude: "set up applyright". It reads your resume (and what Claude already knows about you, if memory is on), drafts `profile.json`, an answers bank and your preferences, and asks you to confirm every line.
 3. Give it a job link: "apply to this".
 
 Requirements: Python 3 with `pypdf`, and Chrome or Edge for PDF rendering (set `CHROME_PATH` if it is not found).
