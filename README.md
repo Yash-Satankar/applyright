@@ -32,6 +32,8 @@ Requirements: a Claude session that can run code or use a browser, so it can ren
 - **Not for under-18s.**
 
 ## Privacy
+Full policy: [Privacy](PRIVACY.md).
+
 Your profile, answers, preferences, applied log, job configs and PDFs hold personal data. They are in `.gitignore`; keep them out of any public repository.
 
 ## Limits
