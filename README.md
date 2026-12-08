@@ -21,7 +21,15 @@ Fallbacks: **Add > Upload plugin** with a zip of this repository, or zip the `sk
 2. Ask Claude: "set up applyright". It reads your resume (and what Claude already knows about you, if memory is on), drafts `profile.json`, an answers bank and your preferences, and asks you to confirm every line.
 3. Give it a job link: "apply to this".
 
-Requirements: Python 3 with `pypdf`, and Chrome or Edge for PDF rendering (set `CHROME_PATH` if it is not found).
+Requirements: a Claude session that can run code or use a browser, so it can render the PDF. No scripts are installed with this plugin.
+
+## What it runs, reads and sends (full disclosure)
+- **Runs:** nothing ships as code. The plugin is instructions and templates only. During a session Claude may write and run short code of its own to build and check your PDF, and may drive a browser to fill job forms.
+- **Reads:** the resume you give it and, if memory is on, what Claude already knows about your career. It drafts your profile from these and asks you to confirm every line.
+- **Writes:** only into a working folder you choose (profile, answers, preferences, applied log, tailored PDFs).
+- **Sends:** nothing to the plugin author or any third party. Your details go only to the job sites you choose to apply on, and only after you approve each application. It never types passwords, never creates accounts, and stops at CAPTCHAs and OTPs.
+- **Retention:** files stay on your machine until you delete them. The plugin keeps no data itself.
+- **Not for under-18s.**
 
 ## Privacy
 Your profile, answers, preferences, applied log, job configs and PDFs hold personal data. They are in `.gitignore`; keep them out of any public repository.

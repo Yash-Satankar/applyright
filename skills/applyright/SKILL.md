@@ -7,7 +7,7 @@ description: Tailor your resume to each job description (one page, JD keywords i
 
 A per-job loop: read the JD, fit-check it, tailor a one-page resume from **your** locked profile, verify nothing was invented, then apply in the browser with your standard answers, only after you approve. Nothing about any person is built in: everything personal lives in files you create during onboarding.
 
-**Two places.** This skill's own folder holds only code and templates (`scripts/build.py`, `templates/`, `jobs/example_*.json`) and may be read-only. All personal files live in a **working folder** the user chooses (ask where; respect any storage preference they have stated). Always run commands from the working folder, e.g. `python3 <skill folder>/scripts/build.py jobs/acme.json` (or set `APPLYRIGHT_HOME` to it). Create `jobs/`, `references/` and `out/` there.
+**Two places.** This skill's own folder holds only instructions and templates (`references/resume-build.md`, `templates/`, `jobs/example_*.json`) and may be read-only. All personal files live in a **working folder** the user chooses (ask where; respect any storage preference they have stated). Create `jobs/`, `references/` and `out/` there.
 
 Files in the working folder:
 - `profile.json`: your resume as structured facts, the single source of truth (see `templates/profile.example.json`).
@@ -15,7 +15,7 @@ Files in the working folder:
 - `references/preferences.md`: roles, experience band, locations and your hard skips (template in `templates/`).
 - `references/applied-log.md`: one line per application or skip.
 - `jobs/<company>.json`: one tailoring config per job (copy `<skill folder>/jobs/example_node_backend.json`).
-- `<skill folder>/scripts/build.py`: renders the PDF and verifies it. Needs Python 3, `pypdf`, and Chrome/Edge (set `CHROME_PATH` if not found).
+- `<skill folder>/references/resume-build.md`: how to render and verify the PDF. Claude follows it itself with the tools in the session (code execution or a browser's print-to-PDF); no script is shipped.
 - `out/`: generated PDFs.
 
 ## Onboarding (first run only, when `profile.json` does not exist)
@@ -23,7 +23,7 @@ Files in the working folder:
 2. **Draft `profile.json`** from `templates/profile.example.json`. Keep wording from the resume; do not embellish. Set `contact_check` (email, a phone fragment) so the ATS check can verify them. Use official job titles exactly as on their offer/relieving letters.
 3. **Draft `references/answers-bank.md` and `references/preferences.md`** from the templates. Anything you cannot find, ask. Compensation, notice period, demographic answers and years-per-skill are the user's to state; never guess them. Mark uncertain items CONFIRM.
 4. **Show everything and get explicit confirmation** line by line before saving. These files hold personal data: keep them local, never print them into public places, never commit them (see `.gitignore`).
-5. Copy the example job config into `jobs/`, adjust its project ids and skills to the new profile, and run the build once to confirm the toolchain works.
+5. Copy the example job config into `jobs/`, adjust its project ids and skills to the new profile, and do one test build to confirm PDF rendering works in this session.
 
 ## Steps per job
 0. **Duplicate check.** Read `references/applied-log.md`. If the company+role (or the same company within 3 months) is listed, skip. Some portals (Lever) block re-applying for 3 months and only say so at submit.
@@ -33,9 +33,9 @@ Files in the working folder:
 3. **Write `jobs/<company>.json`** (copy the example):
    - `keywords`: JD terms. Terms not in `profile.json` are reported as gaps and are never added or bolded.
    - `headline`, `summary` (optional): reuse profile wording; reorder emphasis only. Do not add skills, tools, numbers, employers, titles or dates.
-   - **Rewriting** (optional): `bullet_rewrites` `{"<experience id>": {"<bullet index>": "text"}}` and `project_rewrites` `{"<project id>": "text"}` may reword lines to echo the JD and lead with its priorities. Rewrites may only use facts, tools and numbers already in `profile.json` (the build fails on any unknown word or number). Show the user each original vs new line and set `"rewrites_approved": true` only after they approve; until then the build reports PASS false.
+   - **Rewriting** (optional): `bullet_rewrites` `{"<experience id>": {"<bullet index>": "text"}}` and `project_rewrites` `{"<project id>": "text"}` may reword lines to echo the JD and lead with its priorities. Rewrites may only use facts, tools and numbers already in `profile.json` (verification fails on any unknown word or number). Show the user each original vs new line and set `"rewrites_approved": true` only after they approve; until then the build is not a PASS.
    - `skill_order`, `bullet_order` (indexes), `projects` (ids) pick what is most relevant.
-4. **Build:** `python3 <skill folder>/scripts/build.py jobs/<company>.json`. It makes a single-page A4 PDF with JD keywords in bold (no highlight colour) and checks: exactly 1 page, sections extract in order, email/phone extract, no unknown words in headline/summary/rewrites, no numbers outside the profile. If `PASS` is false, fix the config and rebuild. Look at the PDF once.
+4. **Build and verify:** follow `references/resume-build.md` exactly: a single-page A4 PDF with JD keywords in bold (no highlight colour), then every check there (one page, sections in order, email/phone extract, no unknown words, no numbers outside the profile, facts untouched, rewrites approved). If any check fails, fix the config and rebuild. Look at the PDF once.
 5. **Show the user** (batches are fine): job summary, resume PDF, keyword coverage and gaps, the answers you will give. Wait for approval. Submitting is irreversible.
 6. **Apply** with browser tools. Prefer the company's own career page and Greenhouse/Lever/Ashby/Workable. Upload the tailored PDF. Fill from `references/answers-bank.md`; ask about CONFIRM items and anything not in the bank. Never answer salary or experience questions with invented numbers.
 6b. **Resume upload.** Some browser tools cannot open a file picker. If so, save the PDF where the user can reach it, fill every other field, ask them to click the attach button and pick the named file, and verify the file name shows before submitting.
